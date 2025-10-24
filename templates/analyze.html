@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-20 min-h-screen">
+  <div class="container mx-auto px-6">
+    <h1 class="text-4xl font-bold text-center text-yellow-400 mb-12">Analiza el Mercado</h1>
+    <div class="max-w-2xl mx-auto futuristic-card">
+      <form id="analysis-form" class="grid md:grid-cols-2 gap-6">
+        <div><label for="pair" class="block text-sm font-medium text-gray-300 mb-2">Par</label><select id="pair" name="pair" class="w-full p-3 bg-gray-800 rounded-md text-white"><option value="BTC/USDT">BTC/USDT</option><option value="ETH/USDT">ETH/USDT</option></select></div>
+        <div><label for="timeframe" class="block text-sm font-medium text-gray-300 mb-2">Temporalidad</label><select id="timeframe" name="timeframe" class="w-full p-3 bg-gray-800 rounded-md text-white"><option value="15m">15m</option><option value="1h">1h</option></select></div>
+        <div><label for="limit" class="block text-sm font-medium text-gray-300 mb-2">Velas</label><input type="number" id="limit" name="limit" value="1000" min="200" max="3000" class="w-full p-3 bg-gray-800 rounded-md text-white"></div>
+        <div><label class="block text-sm font-medium text-gray-300 mb-2">Perfil</label><div class="flex space-x-4 items-center"><label><input type="radio" name="risk_profile" value="Conservador"> Conservador</label><label><input type="radio" name="risk_profile" value="Moderado" checked> Moderado</label><label><input type="radio" name="risk_profile" value="Agresivo"> Agresivo</label></div></div>
+        <div class="md:col-span-2 text-center"><button type="submit" class="btn-primary">Ejecutar Análisis</button></div>
+      </form>
+    </div>
+    <div id="results-area" class="mt-12 hidden"><div id="summary-box" class="max-w-4xl mx-auto futuristic-card mb-8"></div><div id="chart" class="max-w-6xl mx-auto"></div></div>
+  </div>
+</section>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,7 @@
+Flask
+gunicorn
+pandas
+pandas-ta
+numpy
+plotly
+requests

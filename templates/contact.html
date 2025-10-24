@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-20 min-h-screen">
+  <div class="container mx-auto px-6 max-w-2xl">
+    <h2 class="text-3xl font-bold text-center text-yellow-400 mb-6">Contacto</h2>
+    <form class="futuristic-card" id="contact-form">
+      <label class="block mb-2">Nombre</label><input class="w-full p-3 bg-gray-800 rounded mb-4" name="name">
+      <label class="block mb-2">Email</label><input class="w-full p-3 bg-gray-800 rounded mb-4" name="email">
+      <label class="block mb-2">Mensaje</label><textarea class="w-full p-3 bg-gray-800 rounded mb-4" name="message"></textarea>
+      <div class="text-right"><button class="btn-primary" type="button">Enviar</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}
